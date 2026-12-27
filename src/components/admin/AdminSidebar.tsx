@@ -8,12 +8,14 @@ import {
   Bell,
   Briefcase,
   Calendar,
+  CalendarCheck,
   ChevronDown,
   ClipboardList,
   Cloud,
   Contact,
   Copy,
   ExternalLink,
+  FileText,
   Heart,
   Image,
   Inbox,
@@ -81,6 +83,8 @@ const menuItems: { title?: string; icon?: typeof Calendar; items: MenuItem[] }[]
     items: [
       { title: "Membros", value: "members", icon: Contact, description: "Cadastro, carteirinhas e números" },
       { title: "Certificados", value: "certificates", icon: Award, description: "Emitir e imprimir certificados" },
+      { title: "Escalas", value: "rosters", icon: CalendarCheck, description: "Preleitor da Palavra e recepção" },
+      { title: "Ofícios", value: "letters", icon: FileText, description: "Cartas oficiais e fichas" },
     ],
   },
   {

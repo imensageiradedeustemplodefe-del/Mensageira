@@ -227,7 +227,35 @@ const apresentacao: CertificateTemplate = {
   signatures: (d) => [{ left: 47.3, top: 72.9, width: 23.9, name: f(d, "assinante"), role: f(d, "funcao") }],
 };
 
-export const CERTIFICATES: CertificateTemplate[] = [batismo, apresentacao, casamento, obreiro, ordenacaoPastoral];
+const teologia: CertificateTemplate = {
+  id: "teologia",
+  name: "Curso de Teologia",
+  background: "/certificados/teologia.jpg",
+  fields: [
+    { key: "nome", label: "Nome completo", type: "text", required: true, fromMember: "name" },
+    { key: "genero", label: "Tratamento", type: "gender", initial: "M", fromMember: "gender" },
+    { key: "data", label: "Data da conclusão", type: "date", required: true, initial: "today" },
+    { key: "professor", label: "Professor", type: "text", required: true, initial: "Pastor João Ezequiel Batista" },
+    ...PASTOR_FIELDS,
+  ],
+  body: { left: 24, top: 32, width: 53, height: 28 },
+  text: (d) => [
+    { text: "Certificamos que" },
+    { text: f(d, "nome") || "—", strong: true, big: true },
+    { text: "concluiu o curso básico de Teologia, ministrado por " },
+    { text: f(d, "professor"), strong: true },
+    { text: ", no dia " },
+    { text: longDate(d.data), strong: true },
+    { text: ", crendo e obedecendo às Sagradas Escrituras e às doutrinas ensinadas por Jesus Cristo." },
+  ],
+  signatures: (d) => [
+    { left: 18.4, top: 75.4, width: 17.7, name: f(d, "assinante"), role: f(d, "funcao") },
+    { left: 41.5, top: 75.4, width: 17.7, name: f(d, "professor"), role: "Professor" },
+    { left: 63.9, top: 75.4, width: 17.7, name: f(d, "nome"), role: d.genero === "F" ? "Aluna" : "Aluno" },
+  ],
+};
+
+export const CERTIFICATES: CertificateTemplate[] = [batismo, apresentacao, casamento, obreiro, ordenacaoPastoral, teologia];
 
 export function certificateTemplate(type: string) {
   return CERTIFICATES.find((c) => c.id === type);

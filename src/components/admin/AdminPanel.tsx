@@ -28,6 +28,8 @@ import { CustomNotificationsManager } from "@/components/admin/CustomNotificatio
 import { SiteSettingsManager } from "@/components/admin/SiteSettingsManager";
 import { MembersManager } from "@/components/admin/MembersManager";
 import { CertificatesManager } from "@/components/admin/CertificatesManager";
+import { RostersManager } from "@/components/admin/RostersManager";
+import { LettersManager } from "@/components/admin/LettersManager";
 import { UsersManager } from "@/components/admin/UsersManager";
 import { ArtHub } from "@/components/admin/art/ArtHub";
 import { ChangePasswordDialog } from "@/components/admin/ChangePasswordDialog";
@@ -47,6 +49,8 @@ const TITLES: Record<string, string> = {
   notifications: "Notificações Personalizadas",
   members: "Membros",
   certificates: "Certificados",
+  rosters: "Escalas",
+  letters: "Ofícios",
   users: "Usuários",
   art: "Artes para as redes",
   settings: "Configurações do Site",
@@ -66,6 +70,8 @@ const DESCRIPTIONS: Record<string, string> = {
   notifications: "Envie notificações personalizadas aos usuários",
   members: "Cadastro de membros, quem trabalha na obra, grupos e carteirinhas",
   certificates: "Emita certificados e imprima ou salve em PDF",
+  rosters: "Quem prega e quem recebe em cada culto do mês",
+  letters: "Escreva, numere e imprima os ofícios, e imprima as fichas da igreja",
   users: "Quem entra no painel e o que cada um pode acessar",
   art: "Artes, carrosséis, publicação no Facebook e no Instagram, calendário de posts e o guia da identidade visual da igreja",
   settings: "Textos, contatos, horários e integrações",
@@ -157,6 +163,8 @@ export function AdminPanel({ user }: { user: PanelUser }) {
                 {show("settings") && <SiteSettingsManager />}
                 {show("members") && <MembersManager />}
                 {show("certificates") && <CertificatesManager />}
+                {show("rosters") && <RostersManager />}
+                {show("letters") && <LettersManager />}
                 {show("users") && <UsersManager currentUserId={user.id} />}
                 {show("art") && <ArtHub />}
               </div>

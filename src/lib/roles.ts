@@ -13,7 +13,7 @@ export const ROLE_LABELS: Record<StaffRole, string> = {
 export const ROLE_DESCRIPTIONS: Record<StaffRole, string> = {
   admin: "Acesso a tudo, inclusive usuários e configurações",
   midia: "Eventos e inscrições, comunidade (orações, mensagens, testemunhos, notificações), mídia, transmissões, artes para as redes e sincronizar a galeria",
-  secretaria: "Membros, carteirinhas e certificados",
+  secretaria: "Membros, carteirinhas, certificados, escalas e ofícios",
 };
 
 export function isStaffRole(role: unknown): role is StaffRole {
@@ -27,7 +27,7 @@ const TABS: Record<Exclude<StaffRole, "admin">, string[]> = {
     "prayers", "contact", "testimonies", "notifications",
     "drive", "media", "live", "art",
   ],
-  secretaria: ["members", "certificates"],
+  secretaria: ["members", "certificates", "rosters", "letters"],
 };
 
 export function canSeeTab(role: StaffRole, tab: string) {
@@ -52,7 +52,7 @@ const API: Record<Exclude<StaffRole, "admin">, string[]> = {
     // artes para as redes (e as fotos de fundo delas)
     "/api/admin/art", "/api/admin/images",
   ],
-  secretaria: ["/api/admin/members", "/api/admin/certificates"],
+  secretaria: ["/api/admin/members", "/api/admin/certificates", "/api/admin/rosters", "/api/admin/letters"],
 };
 // rotas de qualquer pessoa da equipe (ex.: trocar a própria senha)
 const API_ALL = ["/api/admin/me"];
