@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getStaffSession } from "@/lib/auth";
-import { DocumentSheet, Letterhead } from "@/components/print/DocumentSheet";
+import { DocumentSheet, Letterhead, Watermark } from "@/components/print/DocumentSheet";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Ficha de visitante", robots: { index: false, follow: false } };
@@ -12,7 +12,9 @@ const QUESTIONS = [
 ];
 
 const CSS = `
-  .card { height: 128mm; }
+  .card { height: 126mm; position: relative; overflow: hidden; break-inside: avoid; }
+  .card .doc-mark { width: 85mm; top: 24mm; transform: translateX(-50%); }
+  .card + .card .doc-mark { top: 33mm; }
   .card + .card { border-top: 1px dashed #8a99a6; padding-top: 9mm; }
   .card h2 { font-size: 12pt; font-weight: 700; color: #14507f; margin: 22px 0 8px; }
   .options { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 20px; font-size: 11pt; line-height: 1.35; }
@@ -29,6 +31,7 @@ export default async function Page() {
     <DocumentSheet head={false} css={CSS}>
       {[1, 2].map((copy) => (
         <div key={copy} className="card">
+          <Watermark />
           <Letterhead>Ficha de visitante</Letterhead>
           {QUESTIONS.map((q) => (
             <section key={q.title}>

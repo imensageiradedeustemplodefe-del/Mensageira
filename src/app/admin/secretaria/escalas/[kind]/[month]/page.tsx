@@ -14,7 +14,7 @@ const CSS = `
   .roster { width: 100%; border-collapse: collapse; font-size: 11pt; line-height: 1.35; }
   .roster th { background: #14507f; color: #fff; text-align: left; font-weight: 700; padding: 8px 10px; }
   .roster td { border-bottom: 1px solid #c3cfd9; padding: 10px; vertical-align: top; overflow-wrap: anywhere; }
-  .roster tbody tr:nth-child(even) td { background: #f1f7fc; }
+  .roster tbody tr:nth-child(even) td { background: rgba(27, 127, 196, .07); }
   .roster tr { break-inside: avoid; }
   .roster .names { font-weight: 700; }
 `;

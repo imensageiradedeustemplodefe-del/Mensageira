@@ -1,5 +1,7 @@
 // Ofícios da secretaria: modelos de partida e textos usados no formulário e na impressão.
 
+import { ADDRESS } from "@/lib/seo";
+
 export interface LetterFields {
   date: string; // AAAA-MM-DD
   recipient: string;
@@ -52,8 +54,8 @@ export const LETTER_TEMPLATES: LetterTemplate[] = [
   },
 ];
 
-/** Endereço do rodapé, como no papel timbrado da igreja. */
-export const LETTER_FOOTER = "Rua Elias Biasi, nº 49, Bairro Berger, CEP 89510-507, Caçador - SC";
+/** Endereço do rodapé dos documentos. */
+export const LETTER_FOOTER = `Rua Elias Biasi, nº 49, Bairro Berger, CEP ${ADDRESS.postalCode}, ${ADDRESS.city} - ${ADDRESS.state}`;
 
 export const DEFAULT_SIGNER = { signer: "Gilmar José Radaelli", signer_role: "Pastor" };
 
