@@ -13,10 +13,7 @@ export const minutesBody = z.object({
   location: required("preencha o local", 300),
   president: required("preencha quem presidiu"),
   secretary: required("preencha quem secretariou"),
-  attendees: z.string().trim().max(10_000),
-  agenda: z.string().trim().max(10_000),
   body: required("escreva o que foi tratado", 50_000),
-  decisions: z.string().trim().max(20_000),
 });
 
 export function minutesData(b: z.infer<typeof minutesBody>) {
