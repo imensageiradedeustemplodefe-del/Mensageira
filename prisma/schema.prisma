@@ -528,6 +528,31 @@ model OfficialLetter {
   @@map("official_letters")
 }
 
+// Ata de reunião (numerada por ano, pela data da reunião)
+model MeetingMinutes {
+  id        String   @id @default(uuid()) @db.Uuid
+  year      Int
+  number    Int
+  // "Reunião da Diretoria", "Assembleia Geral Ordinária"...
+  meeting   String
+  date      String   // "2027-01-08"
+  startTime String   @default("") @map("start_time")
+  endTime   String   @default("") @map("end_time")
+  location  String
+  president String
+  secretary String
+  // listas: um item por linha
+  attendees String   @default("")
+  agenda    String   @default("")
+  body      String
+  decisions String   @default("")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([year, number])
+  @@map("meeting_minutes")
+}
+
 // ---------- Conteúdo do site ----------
 
 // Imagens enviadas pelo painel (fotos dos pastores etc.), já reduzidas no navegador. Servidas em

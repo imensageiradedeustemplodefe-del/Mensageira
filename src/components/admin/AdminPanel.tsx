@@ -30,6 +30,7 @@ import { MembersManager } from "@/components/admin/MembersManager";
 import { CertificatesManager } from "@/components/admin/CertificatesManager";
 import { RostersManager } from "@/components/admin/RostersManager";
 import { LettersManager } from "@/components/admin/LettersManager";
+import { MinutesManager } from "@/components/admin/MinutesManager";
 import { UsersManager } from "@/components/admin/UsersManager";
 import { ArtHub } from "@/components/admin/art/ArtHub";
 import { ChangePasswordDialog } from "@/components/admin/ChangePasswordDialog";
@@ -51,6 +52,7 @@ const TITLES: Record<string, string> = {
   certificates: "Certificados",
   rosters: "Escalas",
   letters: "Ofícios",
+  minutes: "Atas",
   users: "Usuários",
   art: "Artes para as redes",
   settings: "Configurações do Site",
@@ -72,6 +74,7 @@ const DESCRIPTIONS: Record<string, string> = {
   certificates: "Emita certificados e imprima ou salve em PDF",
   rosters: "Quem prega e quem recebe em cada culto do mês",
   letters: "Escreva, numere e imprima os ofícios, e imprima as fichas da igreja",
+  minutes: "Registre o que foi tratado e decidido nas reuniões",
   users: "Quem entra no painel e o que cada um pode acessar",
   art: "Artes, carrosséis, publicação no Facebook e no Instagram, calendário de posts e o guia da identidade visual da igreja",
   settings: "Textos, contatos, horários e integrações",
@@ -165,6 +168,7 @@ export function AdminPanel({ user }: { user: PanelUser }) {
                 {show("certificates") && <CertificatesManager />}
                 {show("rosters") && <RostersManager />}
                 {show("letters") && <LettersManager />}
+                {show("minutes") && <MinutesManager />}
                 {show("users") && <UsersManager currentUserId={user.id} />}
                 {show("art") && <ArtHub />}
               </div>
