@@ -541,10 +541,11 @@ model MeetingMinutes {
   location  String
   president String
   secretary String
-  // listas: um item por linha
+  // tudo o que foi tratado e decidido, em texto livre
+  body      String
+  // sem uso desde que a ata passou a ter um campo só (mantidas para não apagar dados)
   attendees String   @default("")
   agenda    String   @default("")
-  body      String
   decisions String   @default("")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")

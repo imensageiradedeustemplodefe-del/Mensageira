@@ -11,7 +11,7 @@ import { api } from "@/lib/fetcher";
 import { useToast } from "@/hooks/use-toast";
 import { CHURCH_NAME, longDate } from "@/lib/certificates";
 import { DEFAULT_SIGNER, letterNumber } from "@/lib/official-letters";
-import { MEETING_SUGGESTIONS, type MinutesFields } from "@/lib/meeting-minutes";
+import { MEETING_TYPES, type MinutesFields } from "@/lib/meeting-minutes";
 
 interface MinutesRow extends MinutesFields {
   id: string;
@@ -22,18 +22,15 @@ type Editor = { row: MinutesRow | null; form: MinutesFields };
 
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
-const emptyForm = (): MinutesFields => ({
-  meeting: "",
+const emptyForm = (meeting = ""): MinutesFields => ({
+  meeting,
   date: new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" }),
   start_time: "",
   end_time: "",
   location: CHURCH_NAME,
   president: `${DEFAULT_SIGNER.signer_role} ${DEFAULT_SIGNER.signer}`,
   secretary: "",
-  attendees: "",
-  agenda: "",
   body: "",
-  decisions: "",
 });
 const fieldsOf = (r: MinutesRow) => Object.fromEntries(Object.keys(emptyForm()).map((k) => [k, r[k as keyof MinutesFields]])) as unknown as MinutesFields;
 
@@ -43,7 +40,7 @@ const REQUIRED: [keyof MinutesFields, string][] = [
   ["location", "Local"],
   ["president", "Quem presidiu"],
   ["secretary", "Quem secretariou"],
-  ["body", "O que foi tratado"],
+  ["body", "Assuntos tratados e decisões"],
 ];
 
 export function MinutesManager() {
@@ -73,7 +70,7 @@ export function MinutesManager() {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return (rows ?? []).filter((r) => !q || [letterNumber(r), r.meeting, r.agenda, r.body, r.decisions, r.attendees].join(" ").toLowerCase().includes(q));
+    return (rows ?? []).filter((r) => !q || [letterNumber(r), r.meeting, r.president, r.secretary, r.body].join(" ").toLowerCase().includes(q));
   }, [rows, search]);
 
   const open = (next: Editor | null) => {
@@ -129,12 +126,6 @@ export function MinutesManager() {
         <Input id={`minutes-${k}`} value={editor.form[k]} onChange={(e) => set(k, e.target.value)} {...props} />
       </div>
     );
-    const area = (k: keyof MinutesFields, label: string, rowsCount: number, maxLength: number, placeholder?: string) => (
-      <div>
-        <Label htmlFor={`minutes-${k}`}>{label}</Label>
-        <Textarea id={`minutes-${k}`} rows={rowsCount} maxLength={maxLength} placeholder={placeholder} value={editor.form[k]} onChange={(e) => set(k, e.target.value)} />
-      </div>
-    );
     return (
       <div className="space-y-4 max-w-3xl">
         <div className="flex items-center gap-2">
@@ -153,12 +144,7 @@ export function MinutesManager() {
         </div>
         <Card>
           <CardContent className="p-4 space-y-3">
-            {field("meeting", "Reunião *", { list: "minutes-meetings", placeholder: "Ex.: Reunião da Diretoria", maxLength: 200 })}
-            <datalist id="minutes-meetings">
-              {MEETING_SUGGESTIONS.map((s) => (
-                <option key={s} value={s} />
-              ))}
-            </datalist>
+            {field("meeting", "Reunião *", { placeholder: "Ex.: Reunião da Diretoria", maxLength: 200 })}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div className="col-span-2 sm:col-span-1">{field("date", "Data *", { type: "date" })}</div>
               {field("start_time", "Início", { type: "time" })}
@@ -169,11 +155,20 @@ export function MinutesManager() {
               {field("president", "Quem presidiu *", { maxLength: 200 })}
               {field("secretary", "Quem secretariou *", { maxLength: 200 })}
             </div>
-            {area("attendees", "Presentes (um nome por linha)", 5, 10_000)}
-            {area("agenda", "Pauta (um assunto por linha)", 4, 10_000)}
-            {area("body", "O que foi tratado *", 12, 50_000, "Escreva o que aconteceu na reunião. Deixe uma linha em branco entre os parágrafos.")}
-            {area("decisions", "Decisões (uma por linha)", 4, 20_000)}
-            <p className="text-xs text-muted-foreground">A abertura, o encerramento, os campos de assinatura e a lista de presença entram sozinhos na impressão.</p>
+            <div>
+              <Label htmlFor="minutes-body">Assuntos tratados e decisões *</Label>
+              <Textarea
+                id="minutes-body"
+                rows={16}
+                maxLength={50_000}
+                placeholder="Escreva o que foi conversado e decidido, um assunto por linha."
+                value={editor.form.body}
+                onChange={(e) => set("body", e.target.value)}
+              />
+              <p className="text-xs text-muted-foreground mt-1">
+                Para fazer uma lista, comece a linha com “-”. A abertura, o aceite dos presentes, o encerramento e as assinaturas entram sozinhos na impressão.
+              </p>
+            </div>
             <div className="flex flex-wrap gap-2 pt-2">
               <Button onClick={() => save(true)} disabled={saving} className="gap-2">
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Printer className="w-4 h-4" />} Salvar e imprimir / PDF
@@ -190,10 +185,21 @@ export function MinutesManager() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <Button className="gap-2" onClick={() => open({ row: null, form: emptyForm() })}>
-          <Plus className="w-4 h-4" /> Nova ata
-        </Button>
+      <div>
+        <h3 className="text-sm font-medium text-muted-foreground mb-2">Nova ata</h3>
+        <div className="flex flex-wrap gap-2">
+          {[...MEETING_TYPES, ""].map((t) => (
+            <Button key={t || "outra"} variant="outline" className="gap-2" onClick={() => open({ row: null, form: emptyForm(t) })}>
+              <Plus className="w-4 h-4 text-primary" /> {t || "Outra reunião"}
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2">
+        <h3 className="font-semibold flex items-center gap-2">
+          <NotebookPen className="w-4 h-4" /> Atas {rows && <span className="text-muted-foreground font-normal">({rows.length})</span>}
+        </h3>
         <div className="relative sm:w-72">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input placeholder="Buscar por assunto, nome ou número" value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9" />
