@@ -3,11 +3,21 @@ import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getStaffSession } from "@/lib/auth";
 import { dayLabel, isMonth, isRosterKind, monthLabel, ROSTERS, type RosterRow } from "@/lib/duty-rosters";
-import { SHARE_TITLE } from "@/lib/seo";
-import { AutoPrint } from "@/components/print/AutoPrint";
+import { DocumentSheet } from "@/components/print/DocumentSheet";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Escala", robots: { index: false, follow: false } };
+
+const CSS = `
+  .doc h1 { margin-top: 30px; }
+  .month { text-align: center; color: #4a5a68; margin-bottom: 18px; }
+  .roster { width: 100%; border-collapse: collapse; font-size: 11pt; line-height: 1.35; }
+  .roster th { background: #14507f; color: #fff; text-align: left; font-weight: 700; padding: 8px 10px; }
+  .roster td { border-bottom: 1px solid #c3cfd9; padding: 10px; vertical-align: top; overflow-wrap: anywhere; }
+  .roster tbody tr:nth-child(even) td { background: #f1f7fc; }
+  .roster tr { break-inside: avoid; }
+  .roster .names { font-weight: 700; }
+`;
 
 // Escala do mês em A4, pronta para imprimir ou salvar em PDF pelo navegador.
 export default async function Page({ params }: { params: Promise<{ kind: string; month: string }> }) {
@@ -19,35 +29,14 @@ export default async function Page({ params }: { params: Promise<{ kind: string;
   const rows = roster.rows as unknown as RosterRow[];
 
   return (
-    <div className="roster-print">
-      <AutoPrint />
-      <style>{`
-        @page { size: A4 portrait; margin: 15mm; }
-        body { background: #fff !important; }
-        .roster-print { color: #111; background: #fff; font-family: Roboto, Arial, sans-serif; padding: 24px; width: 100%; max-width: 800px; margin: 0 auto; }
-        .roster-print .head { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid #1E90FF; padding-bottom: 12px; }
-        .roster-print h1 { font-size: 22px; font-weight: 700; margin: 0; }
-        .roster-print .muted { color: #555; font-size: 13px; }
-        .roster-print table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 14px; }
-        .roster-print th, .roster-print td { border: 1px solid #bbb; padding: 9px 10px; text-align: left; vertical-align: top; }
-        .roster-print th { background: #e8f2ff; font-weight: 700; }
-        .roster-print td.names { font-weight: 700; }
-        @media print { .no-print { display: none !important; } .roster-print { padding: 0; } tr { break-inside: avoid; } th { print-color-adjust: exact; } }
-      `}</style>
-      <div className="head">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/logo-icon.png" alt="" width={56} height={56} />
-        <div>
-          <div className="muted">{SHARE_TITLE}</div>
-          <h1>Escala: {ROSTERS[kind].title}</h1>
-          <div className="muted">{monthLabel(month)}</div>
-        </div>
-      </div>
-      <table>
+    <DocumentSheet css={CSS}>
+      <h1>Escala: {ROSTERS[kind].title}</h1>
+      <div className="month">{monthLabel(month)}</div>
+      <table className="roster">
         <thead>
           <tr>
-            <th style={{ width: 95 }}>Dia</th>
-            <th style={{ width: 70 }}>Horário</th>
+            <th style={{ width: 108, whiteSpace: "nowrap" }}>Dia</th>
+            <th style={{ width: 76 }}>Horário</th>
             <th>Culto</th>
             <th style={{ width: "38%" }}>{ROSTERS[kind].column}</th>
           </tr>
@@ -55,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ kind: string;
         <tbody>
           {rows.map((r, i) => (
             <tr key={i}>
-              <td>{dayLabel(r.date)}</td>
+              <td style={{ whiteSpace: "nowrap" }}>{dayLabel(r.date)}</td>
               <td>{r.time}</td>
               <td>{r.title}</td>
               <td className="names">{r.names}</td>
@@ -63,6 +52,6 @@ export default async function Page({ params }: { params: Promise<{ kind: string;
           ))}
         </tbody>
       </table>
-    </div>
+    </DocumentSheet>
   );
 }
