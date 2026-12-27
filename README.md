@@ -17,7 +17,7 @@ npx prisma db seed          # admin inicial, configurações, versículos, model
 npm run dev                 # http://localhost:3000
 ```
 
-Painel administrativo: `/admin/login`, com nome de usuário e senha. Papéis: Administrador (tudo), Mídia (galeria, mídia, transmissões) e Secretaria (membros, certificados); o admin cria os usuários na aba Usuários. Para criar ou recuperar um admin pelo terminal: `npm run admin:create -- <usuario> <senha> [nome]`.
+Painel administrativo: `/admin/login`, com nome de usuário e senha. Papéis: Administrador (tudo), Mídia (galeria, mídia, transmissões) e Secretaria (membros, certificados, escalas, ofícios); o admin cria os usuários na aba Usuários. Para criar ou recuperar um admin pelo terminal: `npm run admin:create -- <usuario> <senha> [nome]`.
 
 ## Variáveis de ambiente
 

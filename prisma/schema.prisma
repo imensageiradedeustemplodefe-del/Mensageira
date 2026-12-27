@@ -494,6 +494,40 @@ model Certificate {
   @@map("certificates")
 }
 
+// Escala do mês (uma por tipo: preleitor da Palavra e recepção). Os nomes são digitados à mão.
+model DutyRoster {
+  id        String   @id @default(uuid()) @db.Uuid
+  kind      String   // "palavra" | "recepcao" (src/lib/duty-rosters.ts)
+  month     String   // "2027-01"
+  // [{ date: "2027-01-08", time: "20:00", title: "Culto...", names: "Ana, Pedro" }]
+  rows      Json
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([kind, month])
+  @@map("duty_rosters")
+}
+
+// Ofício da secretaria (numerado por ano, pela data do ofício)
+model OfficialLetter {
+  id            String   @id @default(uuid()) @db.Uuid
+  year          Int
+  number        Int
+  date          String   // "2027-01-08"
+  recipient     String
+  // linhas abaixo do nome: cargo, endereço, telefone, CNPJ
+  recipientRole String   @default("") @map("recipient_role")
+  subject       String
+  body          String
+  signer        String
+  signerRole    String   @default("") @map("signer_role")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@unique([year, number])
+  @@map("official_letters")
+}
+
 // ---------- Conteúdo do site ----------
 
 // Imagens enviadas pelo painel (fotos dos pastores etc.), já reduzidas no navegador. Servidas em
