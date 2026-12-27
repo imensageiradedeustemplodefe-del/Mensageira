@@ -159,7 +159,7 @@ const LiveStreamsManager = () => {
                     id="title"
                     value={formData.title}
                     onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
-                    placeholder="Ex: Culto de Domingo"
+                    placeholder="Ex: Culto da Família"
                   />
                 </div>
                 <div>

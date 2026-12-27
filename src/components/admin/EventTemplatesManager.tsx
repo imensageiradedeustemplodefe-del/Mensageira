@@ -229,7 +229,7 @@ export default function EventTemplatesManager() {
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
                     required
-                    placeholder="Ex: Culto de Domingo"
+                    placeholder="Ex: Culto da Família"
                   />
                 </div>
                 <div className="space-y-2">

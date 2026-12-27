@@ -29,7 +29,7 @@ const siteSettings: Setting[] = [
   ["whatsapp_number", "", "text", "social", "WhatsApp", "Número do WhatsApp para contato"],
 
   // Horários
-  ["sunday_service_time", "19:30", "time", "schedule", "Culto Dominical", "Horário do culto de domingo"],
+  ["sunday_service_time", "19:30", "time", "schedule", "Culto da Família", "Horário do Culto da Família (domingo)"],
   ["wednesday_service_time", "19:30", "time", "schedule", "Culto de Quarta", "Horário do culto de quarta-feira"],
   ["friday_service_time", "20:00", "time", "schedule", "Culto de Sexta", "Horário do culto de sexta-feira"],
 
